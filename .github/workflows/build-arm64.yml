@@ -12,10 +12,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Android NDK
-        uses: android-actions/setup-ndk@v2
-        with:
-          ndk-version: r22b
+      - name: Setup Android NDK r22b
+        run: |
+          NDK_ZIP="android-ndk-r22b-linux-x86_64.zip"
+          curl -fsSL "https://dl.google.com/android/repository/${NDK_ZIP}" -o "${NDK_ZIP}"
+          unzip -q "${NDK_ZIP}" -d "$RUNNER_TEMP/ndk"
+          echo "ANDROID_NDK_HOME=$RUNNER_TEMP/ndk/android-ndk-r22b" >> "$GITHUB_ENV"
 
       - name: Run ndk-build (arm64-v8a)
         run: |
