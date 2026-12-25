@@ -1,0 +1,29 @@
+name: Build arm64-v8a NDK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  ndk-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: android-actions/setup-ndk@v2
+        with:
+          ndk-version: r22b
+
+      - name: Run ndk-build (arm64-v8a)
+        run: |
+          cd app/src/main/jni
+          "$ANDROID_NDK_HOME/ndk-build" -j$(nproc) APP_ABI=arm64-v8a
+
+      - name: Upload .so artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: charmdev-arm64-v8a
+          path: app/src/main/libs/arm64-v8a/*.so
