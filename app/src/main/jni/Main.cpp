@@ -382,7 +382,7 @@ void *hack_thread(void *) {
 				set_fieldOfView = (void (*) (void *, float))getAbsoluteAddress("libil2cpp.so", 0x961A84);
 				
                 
-    MSHookFunction((void *)getAbsoluteAddress("libil2cpp.so", 0x59F5DC),
+    DobbyHook((void *)getAbsoluteAddress("libil2cpp.so", 0x59F5DC),
                                             (void *) &Player_update,
                                             (void **) &old_Player_update);
     
