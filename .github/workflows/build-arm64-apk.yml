@@ -63,8 +63,13 @@ jobs:
 
       - name: Build and sign debug APK
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon -Pandroid.injected.abi=arm64-v8a
+          GRADLE_VER="7.0.2"
+          GRADLE_DIR="/tmp/gradle-${GRADLE_VER}"
+          if [ ! -x "$GRADLE_DIR/bin/gradle" ]; then
+            curl -fsSL "https://services.gradle.org/distributions/gradle-${GRADLE_VER}-bin.zip" -o /tmp/gradle.zip
+            unzip -q /tmp/gradle.zip -d /tmp
+          fi
+          "$GRADLE_DIR/bin/gradle" assembleDebug --no-daemon -Pandroid.injected.abi=arm64-v8a
 
       - name: Upload signed debug APK
         uses: actions/upload-artifact@v4
