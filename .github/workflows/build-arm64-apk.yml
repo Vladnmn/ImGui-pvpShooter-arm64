@@ -11,19 +11,26 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android NDK r22b
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          ndk-version: r22b
+          accept-android-sdk-licenses: true
           packages: |
             platform-tools
             platforms;android-30
             build-tools;30.0.3
+
+      - name: Install Android NDK r22b
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME" "$ANDROID_SDK_ROOT" -name "sdkmanager" 2>/dev/null | head -n 1)
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --install "ndk;22.1.7171670"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/22.1.7171670" >> "$GITHUB_ENV"
 
       - name: Cache Gradle
         uses: actions/cache@v4
